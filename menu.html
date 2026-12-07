@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <meta
+        name="description"
+        content="Daftar lengkap menu Dimbara, bakso super pedas dengan berbagai pilihan tingkat pedas."
+    >
+    <title>Menu - Dimbara Bakso Super Pedas</title>
+
+    <!-- Font Barlow (teks), Permanent Marker (logo), dan Road Rage (judul) -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Permanent+Marker&family=Road+Rage&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. FILTER LATAR GELAP JPG & IKON API
+         ========================================== -->
+    <svg
+        class="svg-filter"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <filter
+            id="hapus-latar-gelap"
+            color-interpolation-filters="sRGB"
+        >
+            <feColorMatrix
+                type="matrix"
+                values="1   0   0   0 0
+                        0   1   0   0 0
+                        0   0   1   0 0
+                        1.5 3   0.5 0 -0.5"
+            />
+        </filter>
+
+        <!-- Ikon api untuk penanda tingkat pedas -->
+        <symbol
+            id="ikon-api"
+            viewBox="0 0 24 24"
+        >
+            <path d="M12 2c.5 3-1.5 4.8-3 6.6C7.5 10.3 6 12 6 14.5a6 6 0 0 0 12 0c0-2-1-3.6-2-4.8-.3 1.4-1 2.3-2 2.8.6-3.4-.2-7.2-2-10.5z"/>
+        </symbol>
+    </svg>
+
+
+    <!-- ==========================================
+         2. NAVBAR
+         ========================================== -->
+    <header class="navbar">
+        <div class="navbar__isi">
+
+            <!-- Logo maskot dan tulisan Dimbara -->
+            <a
+                class="navbar__logo"
+                href="index.html"
+                aria-label="Dimbara, kembali ke beranda"
+            >
+                <img
+                    src="Assets/Image/23.jpg"
+                    alt=""
+                    width="150"
+                    height="110"
+                >
+            </a>
+
+            <!-- Tombol menu untuk tampilan HP -->
+            <button
+                class="navbar__tombol"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="menu-utama"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Daftar menu (halaman Menu ditandai aktif) -->
+            <nav
+                class="navbar__menu"
+                id="menu-utama"
+                aria-label="Menu utama"
+            >
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                    <li><a class="aktif" href="menu.html">Menu</a></li>
+                    <li><a href="index.html#pesan">Pemesanan</a></li>
+                    <li><a href="index.html#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nomor telepon / WhatsApp -->
+            <a
+                class="navbar__telepon"
+                href="tel:+6281234567890"
+                aria-label="Hubungi kami di +62 812-3456-7890"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>+62 812-3456-7890</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ==========================================
+             3. JUDUL HALAMAN
+             ========================================== -->
+        <section class="halaman-menu__judul">
+            <h1 class="judul-bagian judul-bagian--tengah">
+                <span><strong>Menu</strong> Dimbara</span>
+            </h1>
+            <p class="halaman-menu__subjudul">
+                Pilih bakso favoritmu dan tentukan seberapa berani kamu
+                menantang pedasnya.
+            </p>
+        </section>
+
+
+        <!-- ==========================================
+             4. DAFTAR MENU (ganti isinya dengan menu asli Dimbara)
+             ========================================== -->
+        <section class="daftar-menu">
+
+            <!-- Latar dua sisi dengan garis lengkung -->
+            <svg
+                class="daftar-menu__latar"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <defs>
+                    <linearGradient
+                        id="gradasi-bara"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                    >
+                        <stop
+                            offset="0"
+                            stop-color="#4a0f05"
+                        />
+                        <stop
+                            offset="1"
+                            stop-color="#a3220a"
+                        />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M0 0 H44 C 56 7, 32 13, 44 20 S 56 33, 44 40 S 32 53, 44 60 S 56 73, 44 80 S 32 93, 44 100 H0 Z"
+                    fill="url(#gradasi-bara)"
+                />
+                <path
+                    d="M44 0 C 56 7, 32 13, 44 20 S 56 33, 44 40 S 32 53, 44 60 S 56 73, 44 80 S 32 93, 44 100"
+                    fill="none"
+                    stroke="#ff7a1a"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    vector-effect="non-scaling-stroke"
+                />
+            </svg>
+
+            <div class="daftar-menu__isi">
+
+                <!-- Menu 1 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/20.jpg"
+                        alt="Bakso Super Pedas"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Bakso Super Pedas</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 3 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Bakso urat jumbo dengan kuah sambal membara.
+                        </p>
+                        <p class="butir-menu__harga">Rp 25.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 2 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/7.jpg"
+                        alt="Bakso Beranak"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Bakso Beranak</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 2 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api level__api--mati" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Bakso besar berisi bakso kecil, kuah pedas gurih.
+                        </p>
+                        <p class="butir-menu__harga">Rp 28.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 3 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/1.jpg"
+                        alt="Bakso Mercon"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Bakso Mercon</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 3 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Isian cabai rawit, pedasnya meledak di setiap gigitan.
+                        </p>
+                        <p class="butir-menu__harga">Rp 27.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 4 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/9.jpg"
+                        alt="Bakso Keju Pedas"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Bakso Keju Pedas</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 2 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api level__api--mati" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Keju leleh berpadu sambal pedas yang menggoda.
+                        </p>
+                        <p class="butir-menu__harga">Rp 30.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 5 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/11.jpg"
+                        alt="Mie Ayam Bakso"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Mie Ayam Bakso</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 1 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api level__api--mati" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api level__api--mati" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Mie kenyal, ayam cincang, dan bakso berkuah segar.
+                        </p>
+                        <p class="butir-menu__harga">Rp 24.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 6 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/29.jpg"
+                        alt="Bakso Goreng Pedas"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Bakso Goreng</h2>
+                            <span
+                                class="level"
+                                role="img"
+                                aria-label="Tingkat pedas 2 dari 3"
+                            >
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                                <svg class="level__api level__api--mati" aria-hidden="true"><use href="#ikon-api"></use></svg>
+                            </span>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Bakso goreng renyah dengan sambal kecap pedas.
+                        </p>
+                        <p class="butir-menu__harga">Rp 18.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 7 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/28.jpg"
+                        alt="Pangsit Goreng"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Pangsit Goreng</h2>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Pangsit renyah berisi ayam, teman setia semangkuk bakso.
+                        </p>
+                        <p class="butir-menu__harga">Rp 15.000</p>
+                    </div>
+                </article>
+
+                <!-- Menu 8 -->
+                <article class="butir-menu">
+                    <img
+                        class="butir-menu__foto"
+                        src="Assets/Image/27.jpg"
+                        alt="Es Teh Manis"
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                    >
+                    <div class="butir-menu__teks">
+                        <div class="butir-menu__baris">
+                            <h2 class="butir-menu__nama">Es Teh Manis</h2>
+                        </div>
+                        <p class="butir-menu__deskripsi">
+                            Dingin dan segar untuk meredakan pedas.
+                        </p>
+                        <p class="butir-menu__harga">Rp 6.000</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             5. PENUTUP
+             ========================================== -->
+        <section class="penutup">
+            <p class="penutup__teks">Sudah menemukan bakso favoritmu?</p>
+            <a
+                class="tombol"
+                href="index.html#pesan"
+            >
+                Pesan sekarang
+            </a>
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         6. JAVASCRIPT
+         ========================================== -->
+    <script
+        src="script.js"
+        defer
+    ></script>
+
+</body>
+
+</html>

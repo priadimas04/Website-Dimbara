@@ -1,0 +1,1413 @@
+/* ==========================================
+   1. VARIABEL WARNA & FONT
+   ========================================== */
+:root {
+    --warna-latar: #070504;
+    --warna-latar-hangat: #1c0a05;
+    --warna-api: #ff4a12;
+    --warna-api-terang: #ff7a1a;
+    --warna-emas: #ffb524;
+    --warna-teks: #fff6ec;
+    --warna-teks-redup: #eadbcf;
+
+    --font-judul: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    --font-isi: "Barlow", Arial, sans-serif;
+    --font-kuas: "Permanent Marker", Impact, cursive;
+    --font-kuas-judul: "Road Rage", "Permanent Marker", Impact, cursive;
+}
+
+
+/* ==========================================
+   2. RESET DASAR
+   ========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+    font-family: var(--font-isi);
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--warna-emas);
+    outline-offset: 3px;
+}
+
+/* Wadah filter SVG, tidak terlihat tapi tetap aktif */
+.svg-filter {
+    height: 0;
+    position: absolute;
+    width: 0;
+}
+
+/* Logo dan ikon JPG: bagian gelapnya dibuat transparan oleh filter SVG */
+.navbar__logo img,
+.keunggulan__item img {
+    filter: url(#hapus-latar-gelap);
+}
+
+
+/* ==========================================
+   3. NAVBAR
+   ========================================== */
+.navbar {
+    left: 0;
+    padding: 18px 40px;
+    position: fixed;
+    top: 0;
+    transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
+    width: 100%;
+    z-index: 10;
+}
+
+/* Tampilan navbar saat halaman sudah di-scroll (diatur oleh script.js) */
+.navbar.menempel {
+    backdrop-filter: blur(10px);
+    background: rgba(7, 5, 4, 0.92);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    padding: 8px 40px;
+}
+
+.navbar__isi {
+    align-items: center;
+    display: flex;
+    gap: 40px;
+    margin: 0 auto;
+    max-width: 1360px;
+}
+
+.navbar__logo {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: 14px;
+}
+
+/* Ukuran logo mengikuti tinggi layar supaya hero tetap muat */
+.navbar__logo img {
+    height: clamp(56px, 11.5vh, 84px);
+    transition: height 0.3s;
+    width: auto;
+}
+
+.navbar.menempel .navbar__logo img {
+    height: 56px;
+}
+
+/* Tulisan Dimbara di samping logo: DIM putih, BARA gradasi api */
+.navbar__merek {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.navbar__nama {
+    color: var(--warna-teks);
+    display: block;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    font-family: var(--font-kuas);
+    font-size: clamp(2.4rem, 8vh, 3.4rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+    transition: font-size 0.3s;
+}
+
+.navbar__nama span {
+    background: linear-gradient(
+        180deg,
+        #ffc12a 0%,
+        var(--warna-api-terang) 50%,
+        #ff2a0a 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tagline emas kecil dengan jarak huruf lebar */
+.navbar__tagline {
+    color: var(--warna-emas);
+    font-family: var(--font-judul);
+    font-size: clamp(0.7rem, 1.9vh, 0.94rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: font-size 0.3s;
+    white-space: nowrap;
+}
+
+.navbar.menempel .navbar__nama {
+    font-size: 2.4rem;
+}
+
+.navbar.menempel .navbar__tagline {
+    font-size: 0.7rem;
+}
+
+.navbar__menu {
+    flex: 1;
+}
+
+.navbar__menu ul {
+    align-items: center;
+    display: flex;
+    gap: 32px;
+}
+
+/* Menu berhuruf kapital, garis bawah oranye untuk menu aktif */
+.navbar__menu a {
+    border-bottom: 2px solid transparent;
+    color: var(--warna-teks);
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 0;
+    text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.navbar__menu a:hover,
+.navbar__menu a.aktif {
+    border-bottom-color: var(--warna-api);
+    color: var(--warna-api-terang);
+}
+
+/* Nomor telepon berbentuk tombol pil dengan garis oranye */
+.navbar__telepon {
+    align-items: center;
+    border: 1px solid var(--warna-api-terang);
+    border-radius: 999px;
+    color: var(--warna-emas);
+    display: flex;
+    font-family: var(--font-judul);
+    font-size: 1rem;
+    font-weight: 700;
+    gap: 8px;
+    padding: 9px 20px;
+    transition: background 0.2s;
+}
+
+.navbar__telepon:hover {
+    background: rgba(255, 122, 26, 0.15);
+}
+
+.navbar__telepon svg {
+    color: var(--warna-api-terang);
+    flex-shrink: 0;
+    height: 18px;
+    width: 18px;
+}
+
+/* Tombol hamburger (hanya tampil di HP) */
+.navbar__tombol {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    display: none;
+    margin-left: auto;
+    padding: 8px;
+}
+
+.navbar__tombol span {
+    background: var(--warna-teks);
+    display: block;
+    height: 3px;
+    margin: 5px 0;
+    transition: transform 0.25s, opacity 0.25s;
+    width: 26px;
+}
+
+/* Hamburger berubah jadi tanda silang saat menu terbuka */
+.navbar__tombol[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.navbar__tombol[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar__tombol[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ==========================================
+   4. HERO
+   ========================================== */
+.hero {
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at 75% 55%,
+            rgba(255, 70, 15, 0.3) 0%,
+            rgba(110, 25, 6, 0.25) 35%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(255, 74, 18, 0.15) 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            var(--warna-latar) 0%,
+            var(--warna-latar-hangat) 100%
+        );
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: clamp(100px, 17vh, 150px) 40px clamp(24px, 6vh, 80px);
+    position: relative;
+}
+
+/* Cahaya api di belakang produk, berdenyut pelan */
+.hero::before {
+    animation: denyut-api 4s ease-in-out infinite alternate;
+    background: radial-gradient(
+        circle,
+        rgba(255, 140, 30, 0.3) 0%,
+        transparent 65%
+    );
+    content: "";
+    height: 90%;
+    position: absolute;
+    right: 0;
+    top: 5%;
+    width: 60%;
+}
+
+/* Kanvas percikan bara api, menutupi seluruh hero */
+.hero__api {
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 2;
+}
+
+.hero__isi {
+    margin: 0 auto;
+    max-width: 1360px;
+    position: relative;
+    width: 100%;
+    z-index: 3;
+}
+
+/* Foto produk: tepi kiri, atas, dan bawah memudar supaya menyatu dengan latar */
+.hero__produk {
+    height: auto;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 40%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 40%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(62vw, 900px);
+    z-index: 1;
+}
+
+
+/* ==========================================
+   5. JUDUL HERO BERGAYA KUAS (ROAD RAGE)
+   ========================================== */
+.hero__judul {
+    font-family: var(--font-kuas-judul);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+/* Road Rage berdiri tegak, jadi dimiringkan agar mirip sapuan kuas di referensi */
+.hero__judul span {
+    display: block;
+    transform: skewX(-8deg);
+    width: fit-content;
+}
+
+.hero__pesan {
+    font-size: clamp(1.2rem, 3.8vh, 2.6rem);
+    line-height: 1;
+    margin-left: 0.3em;
+}
+
+/* Ukuran mengikuti lebar DAN tinggi layar, diambil yang lebih kecil */
+.hero__bakso {
+    color: var(--warna-teks);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+    font-size: clamp(4rem, min(11vw, 20vh), 11rem);
+    letter-spacing: 0.02em;
+    line-height: 0.78;
+}
+
+.hero__super {
+    background: linear-gradient(
+        90deg,
+        #ffc12a 0%,
+        var(--warna-api-terang) 45%,
+        #ff2a0a 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(255, 90, 20, 0.4));
+    font-size: clamp(2.6rem, min(7vw, 12.6vh), 7rem);
+    letter-spacing: 0.02em;
+    line-height: 0.85;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Pita merah dengan tepi bergerigi seperti sapuan kuas */
+/* Selektor dibuat lebih kuat supaya putarannya tidak tertimpa aturan span di atas */
+.hero__judul .hero__pita {
+    background: linear-gradient(
+        90deg,
+        #8f0f06 0%,
+        #d3200c 55%,
+        #a31208 100%
+    );
+    clip-path: polygon(
+        2% 22%, 8% 0, 30% 8%, 55% 0, 80% 6%, 98% 0,
+        100% 40%, 96% 70%, 99% 100%, 70% 94%, 45% 100%,
+        20% 93%, 0 100%, 3% 60%
+    );
+    color: #fff;
+    font-size: clamp(1.1rem, 3.4vh, 2rem);
+    line-height: 1.1;
+    margin-top: 2.2vh;
+    padding: 10px 48px 10px 36px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transform: rotate(-3deg) skewX(-8deg);
+}
+
+.hero__deskripsi {
+    color: var(--warna-teks-redup);
+    font-size: clamp(0.9rem, 2.4vh, 1.1rem);
+    margin-top: 2.6vh;
+    max-width: 26em;
+}
+
+.hero__deskripsi strong {
+    color: var(--warna-emas);
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   6. KEUNGGULAN
+   ========================================== */
+.keunggulan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 0;
+    margin-top: 3vh;
+}
+
+.keunggulan__item {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    padding: 0 26px;
+}
+
+.keunggulan__item:first-child {
+    padding-left: 0;
+}
+
+.keunggulan__item + .keunggulan__item {
+    border-left: 1px solid rgba(255, 246, 236, 0.2);
+}
+
+.keunggulan__item img {
+    flex-shrink: 0;
+    height: clamp(32px, 6vh, 44px);
+    width: auto;
+}
+
+.keunggulan__teks {
+    font-size: clamp(0.75rem, 1.9vh, 0.9rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.keunggulan__teks strong {
+    color: var(--warna-api-terang);
+    display: block;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   7. TOMBOL
+   ========================================== */
+.tombol {
+    align-items: center;
+    background: linear-gradient(
+        180deg,
+        var(--warna-api-terang) 0%,
+        #d92b08 100%
+    );
+    border: 1px solid rgba(255, 170, 90, 0.6);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(255, 74, 18, 0.45);
+    color: #fff;
+    display: inline-flex;
+    font-family: var(--font-judul);
+    font-size: clamp(1rem, 2.4vh, 1.2rem);
+    font-weight: 700;
+    gap: 12px;
+    letter-spacing: 0.04em;
+    margin-top: 3.4vh;
+    padding: clamp(10px, 1.9vh, 16px) 40px;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tombol:hover {
+    box-shadow: 0 12px 32px rgba(255, 74, 18, 0.6);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   8. ANIMASI
+   ========================================== */
+@keyframes denyut-api {
+    from {
+        opacity: 0.6;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+
+    .tombol,
+    .navbar,
+    .navbar__logo img,
+    .navbar__nama,
+    .navbar__tagline,
+    .navbar__menu a,
+    .navbar__telepon,
+    .navbar__tombol span {
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==========================================
+   9. RESPONSIF LAPTOP KECIL
+   ========================================== */
+@media (max-width: 1280px) {
+    .navbar__isi {
+        gap: 28px;
+    }
+
+    .navbar__logo img {
+        height: clamp(52px, 11.5vh, 70px);
+    }
+
+    .navbar__nama {
+        font-size: clamp(2.2rem, 8vh, 2.8rem);
+    }
+
+    .navbar__tagline {
+        font-size: clamp(0.66rem, 1.9vh, 0.78rem);
+    }
+
+    .navbar__menu ul {
+        gap: 22px;
+    }
+}
+
+
+/* ==========================================
+   10. RESPONSIF TABLET
+   ========================================== */
+@media (max-width: 1100px) {
+    .navbar {
+        padding: 14px 24px;
+    }
+
+    .navbar.menempel {
+        padding: 8px 24px;
+    }
+
+    .navbar__isi {
+        gap: 20px;
+    }
+
+    .navbar__logo {
+        gap: 10px;
+    }
+
+    .navbar__logo img {
+        height: clamp(48px, 10.5vh, 60px);
+    }
+
+    .navbar.menempel .navbar__logo img {
+        height: 48px;
+    }
+
+    .navbar__nama {
+        font-size: clamp(2rem, 7.4vh, 2.3rem);
+    }
+
+    .navbar.menempel .navbar__nama {
+        font-size: 1.8rem;
+    }
+
+    .navbar__tagline {
+        font-size: 0.66rem;
+    }
+
+    .navbar.menempel .navbar__tagline {
+        font-size: 0.55rem;
+    }
+
+    .navbar__menu ul {
+        gap: 18px;
+    }
+
+    .navbar__menu a {
+        font-size: 0.8rem;
+    }
+
+    /* Di tablet tombol telepon hanya berupa ikon */
+    .navbar__telepon {
+        padding: 10px;
+    }
+
+    .navbar__telepon span {
+        display: none;
+    }
+
+    .navbar__telepon svg {
+        height: 20px;
+        width: 20px;
+    }
+
+    .hero {
+        padding: clamp(100px, 17vh, 135px) 24px clamp(24px, 6vh, 80px);
+    }
+
+    .hero__produk {
+        opacity: 0.9;
+        width: 70vw;
+    }
+}
+
+
+/* ==========================================
+   11. RESPONSIF NAVBAR HP
+   ========================================== */
+@media (max-width: 860px) {
+    .navbar {
+        padding: 12px 18px;
+    }
+
+    .navbar.menempel {
+        padding: 8px 18px;
+    }
+
+    .navbar__logo {
+        gap: 8px;
+    }
+
+    .navbar__logo img {
+        height: 48px;
+    }
+
+    .navbar.menempel .navbar__logo img {
+        height: 40px;
+    }
+
+    .navbar__nama {
+        font-size: 1.8rem;
+    }
+
+    .navbar.menempel .navbar__nama {
+        font-size: 1.5rem;
+    }
+
+    .navbar__tagline {
+        font-size: 0.58rem;
+        letter-spacing: 0.2em;
+        padding-left: 0.2em;
+    }
+
+    .navbar.menempel .navbar__tagline {
+        font-size: 0.5rem;
+    }
+
+    .navbar__tombol {
+        display: block;
+    }
+
+    /* Menu turun ke bawah sebagai panel */
+    .navbar__menu {
+        background: rgba(7, 5, 4, 0.96);
+        border-radius: 10px;
+        display: none;
+        left: 18px;
+        padding: 12px 20px;
+        position: absolute;
+        right: 18px;
+        top: 100%;
+    }
+
+    .navbar__menu.terbuka {
+        display: block;
+    }
+
+    .navbar__menu ul {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .navbar__menu li + li {
+        border-top: 1px solid rgba(255, 246, 236, 0.15);
+    }
+
+    .navbar__menu a {
+        border-bottom: 0;
+        display: block;
+        font-size: 0.9rem;
+        padding: 12px 0;
+    }
+}
+
+
+/* ==========================================
+   12. RESPONSIF HERO HP
+   ========================================== */
+@media (max-width: 720px) {
+    .hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 115px 20px 40px;
+    }
+
+    /* Di HP ukuran huruf kembali mengikuti lebar layar */
+    .hero__pesan {
+        font-size: 1.6rem;
+    }
+
+    .hero__bakso {
+        font-size: 24vw;
+    }
+
+    .hero__super {
+        font-size: 15vw;
+    }
+
+    .hero__judul .hero__pita {
+        font-size: 1.4rem;
+        padding: 10px 36px 10px 28px;
+    }
+
+    .hero__deskripsi {
+        font-size: 1rem;
+    }
+
+    .keunggulan__item {
+        padding: 0 14px;
+    }
+
+    .keunggulan__item img {
+        height: 36px;
+    }
+
+    .keunggulan__teks {
+        font-size: 0.8rem;
+    }
+
+    /* Di HP foto ada di bawah teks, jadi hanya bagian atasnya yang memudar */
+    .hero__produk {
+        margin: 24px auto 0;
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   13. RESPONSIF HP KECIL
+   ========================================== */
+@media (max-width: 380px) {
+    .navbar__nama {
+        font-size: 1.4rem;
+    }
+
+    .navbar__tagline {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   14. MENU
+   ========================================== */
+.menu {
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 70, 15, 0.18) 0%,
+            transparent 60%
+        ),
+        var(--warna-latar);
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(90px, 15vh, 120px) 40px clamp(24px, 5vh, 60px);
+    scroll-margin-top: -90px;
+}
+
+.menu__isi {
+    margin: 0 auto;
+    max-width: 1360px;
+    width: 100%;
+}
+
+/* Judul bagian: Road Rage miring, kata penting berwarna emas */
+.judul-bagian {
+    color: var(--warna-teks);
+    font-family: var(--font-kuas-judul);
+    font-size: clamp(2rem, min(4.6vw, 7.6vh), 3.8rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+}
+
+.judul-bagian strong {
+    color: var(--warna-emas);
+    font-weight: 400;
+}
+
+/* Judul di tengah dengan garis emas di kiri dan kanan */
+.judul-bagian--tengah {
+    align-items: center;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.judul-bagian--tengah::before,
+.judul-bagian--tengah::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    max-width: 260px;
+}
+
+.judul-bagian--tengah::before {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 181, 36, 0.7) 100%
+    );
+}
+
+.judul-bagian--tengah::after {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 181, 36, 0.7) 0%,
+        transparent 100%
+    );
+}
+
+.menu__daftar {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-top: 4vh;
+}
+
+/* Kartu menu: foto di atas memudar ke dalam kartu */
+.kartu-menu {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 246, 236, 0.07) 0%,
+        rgba(255, 246, 236, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 246, 236, 0.1);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+        transform 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s,
+        opacity 0.6s,
+        translate 0.6s;
+}
+
+.kartu-menu:hover {
+    border-color: rgba(255, 122, 26, 0.6);
+    box-shadow: 0 12px 30px rgba(255, 74, 18, 0.25);
+    transform: translateY(-6px);
+}
+
+/* Tinggi foto mengikuti tinggi layar supaya semua muat dalam satu layar */
+.kartu-menu img {
+    height: clamp(110px, 26vh, 260px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    object-fit: cover;
+    width: 100%;
+}
+
+.kartu-menu__isi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 4px 20px clamp(12px, 2.4vh, 22px);
+}
+
+.kartu-menu__nama {
+    font-family: var(--font-judul);
+    font-size: clamp(1rem, 2.7vh, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.kartu-menu__deskripsi {
+    color: var(--warna-teks-redup);
+    font-size: clamp(0.78rem, 2vh, 0.9rem);
+    margin-top: 4px;
+}
+
+/* Harga selalu rata di dasar kartu */
+.kartu-menu__harga {
+    color: var(--warna-emas);
+    font-family: var(--font-judul);
+    font-size: clamp(1.15rem, 3.2vh, 1.5rem);
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: clamp(8px, 1.8vh, 14px);
+}
+
+.menu__aksi {
+    margin-top: 4.5vh;
+    text-align: center;
+}
+
+.menu__aksi .tombol {
+    margin-top: 0;
+}
+
+/* Kartu muncul pelan saat di-scroll (kelas js-aktif dipasang oleh script.js) */
+.js-aktif .kartu-menu {
+    opacity: 0;
+    translate: 0 28px;
+}
+
+.js-aktif .kartu-menu.muncul {
+    opacity: 1;
+    translate: 0 0;
+}
+
+
+/* ==========================================
+   15. TENTANG / KEUNGGULAN BAHAN
+   ========================================== */
+.tentang {
+    align-items: center;
+    background: linear-gradient(
+        180deg,
+        var(--warna-latar) 0%,
+        var(--warna-latar-hangat) 100%
+    );
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    height: 100vh;
+    height: 100svh;
+    min-height: 540px;
+    overflow: hidden;
+    scroll-margin-top: -90px;
+}
+
+/* Foto memudar di tepi kanan, atas, dan bawah supaya menyatu dengan latar */
+.tentang__foto {
+    height: 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 0%, #000 40%),
+        linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+    mask-image:
+        linear-gradient(to left, transparent 0%, #000 40%),
+        linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+    object-fit: cover;
+    width: 100%;
+}
+
+.tentang__isi {
+    max-width: 580px;
+    padding: clamp(90px, 15vh, 120px) 40px clamp(24px, 5vh, 60px) 0;
+}
+
+.tentang__teks {
+    color: var(--warna-teks-redup);
+    font-size: clamp(0.9rem, 2.3vh, 1rem);
+    margin-top: 2.4vh;
+    max-width: 32em;
+}
+
+/* Kupon berbentuk tiket dengan lekuk di kiri dan kanan */
+.kupon {
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        #ff8a1f 0%,
+        var(--warna-api) 100%
+    );
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    gap: 22px;
+    margin-top: 3.4vh;
+    max-width: 480px;
+    padding: clamp(12px, 2.6vh, 18px) 34px;
+    -webkit-mask:
+        radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.kupon__diskon {
+    border-right: 2px dashed rgba(255, 255, 255, 0.55);
+    font-family: var(--font-kuas-judul);
+    font-size: clamp(2.6rem, 7vh, 3.6rem);
+    line-height: 1;
+    padding-right: 22px;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.kupon__teks {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.kupon__teks strong {
+    display: block;
+    font-family: var(--font-judul);
+    font-size: 1.15rem;
+    line-height: 1.15;
+}
+
+.kupon__teks b {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+.kupon__teks small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    margin-top: 6px;
+    opacity: 0.85;
+    text-transform: none;
+}
+
+
+/* ==========================================
+   16. RESPONSIF MENU & TENTANG
+   ========================================== */
+@media (max-width: 1100px) {
+    .menu {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 860px) {
+    /* Foto ada di atas teks, tinggi mengikuti isi */
+    .tentang {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+        min-height: 0;
+        padding-bottom: 60px;
+        scroll-margin-top: 0;
+    }
+
+    /* Hanya bagian bawah foto yang memudar */
+    .tentang__foto {
+        height: auto;
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+        -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+        max-height: 320px;
+    }
+
+    .tentang__isi {
+        max-width: none;
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 720px) {
+    .menu {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .judul-bagian--tengah {
+        gap: 14px;
+    }
+
+    .menu__daftar {
+        gap: 14px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kartu-menu img {
+        height: clamp(90px, 15vh, 140px);
+    }
+
+    .kartu-menu__isi {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .kupon {
+        gap: 16px;
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .kupon__diskon {
+        font-size: 2.8rem;
+        padding-right: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .menu__daftar {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu-menu img {
+        height: clamp(110px, 20vh, 170px);
+    }
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    .kartu-menu {
+        transition: none;
+    }
+
+    .js-aktif .kartu-menu {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+
+
+
+/* ==========================================
+   17. HALAMAN MENU
+   ========================================== */
+.halaman-menu__judul {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 70, 15, 0.2) 0%,
+            transparent 65%
+        ),
+        var(--warna-latar);
+    padding: clamp(110px, 18vh, 150px) 24px clamp(20px, 4vh, 40px);
+    text-align: center;
+}
+
+.halaman-menu__subjudul {
+    color: var(--warna-teks-redup);
+    font-size: clamp(0.9rem, 2.2vh, 1.05rem);
+    margin: 14px auto 0;
+    max-width: 34em;
+}
+
+/* Daftar menu dengan latar dua sisi: kiri merah bara, kanan hitam */
+.daftar-menu {
+    background: var(--warna-latar);
+    overflow: hidden;
+    position: relative;
+}
+
+.daftar-menu__latar {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+}
+
+.daftar-menu__isi {
+    position: relative;
+    z-index: 1;
+}
+
+/* Satu baris menu: foto bulat di kiri, teks di kanan garis lengkung */
+.butir-menu {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    min-height: clamp(230px, 34vh, 340px);
+    padding: 14px 0;
+    transition: opacity 0.7s, translate 0.7s;
+}
+
+.butir-menu__foto {
+    aspect-ratio: 1;
+    border: 4px solid var(--warna-emas);
+    border-radius: 50%;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 0 10px rgba(255, 246, 236, 0.07);
+    height: auto;
+    justify-self: center;
+    object-fit: cover;
+    width: clamp(150px, min(26vh, 24vw), 280px);
+}
+
+/* Baris genap bergeser ke kanan sehingga foto menimpa garis lengkung */
+.butir-menu:nth-child(even) .butir-menu__foto {
+    justify-self: end;
+    margin-right: -3vw;
+}
+
+.butir-menu__teks {
+    border-left: 1px solid rgba(255, 246, 236, 0.25);
+    margin-left: clamp(48px, 6vw, 96px);
+    max-width: 480px;
+    padding: 4px 24px 4px 20px;
+}
+
+/* Garis oranye kecil di bawah teks, seperti di referensi */
+.butir-menu__teks::after {
+    background: var(--warna-api);
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 14px;
+    width: 28px;
+}
+
+.butir-menu__baris {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.butir-menu__nama {
+    font-family: var(--font-judul);
+    font-size: clamp(1.2rem, 3vh, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+/* Penanda tingkat pedas berupa ikon api */
+.level {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.level__api {
+    fill: var(--warna-api-terang);
+    height: 18px;
+    width: 18px;
+}
+
+.level__api--mati {
+    fill: rgba(255, 246, 236, 0.2);
+}
+
+.butir-menu__deskripsi {
+    color: var(--warna-teks-redup);
+    font-size: clamp(0.85rem, 2vh, 1rem);
+    margin-top: 8px;
+}
+
+.butir-menu__harga {
+    color: var(--warna-emas);
+    font-family: var(--font-judul);
+    font-size: clamp(1.2rem, 3vh, 1.6rem);
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* Baris muncul pelan saat di-scroll (kelas js-aktif dipasang oleh script.js) */
+.js-aktif .butir-menu {
+    opacity: 0;
+    translate: 0 28px;
+}
+
+.js-aktif .butir-menu.muncul {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Penutup halaman menu */
+.penutup {
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(255, 70, 15, 0.25) 0%,
+            transparent 70%
+        ),
+        var(--warna-latar);
+    padding: clamp(60px, 10vh, 100px) 24px;
+    text-align: center;
+}
+
+.penutup__teks {
+    font-family: var(--font-kuas-judul);
+    font-size: clamp(1.8rem, 5vh, 2.8rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.penutup .tombol {
+    margin-top: 3vh;
+}
+
+
+/* ==========================================
+   18. RESPONSIF HALAMAN MENU
+   ========================================== */
+@media (max-width: 860px) {
+    /* Di layar sempit garis lengkung dihilangkan, foto dan teks bertumpuk */
+    .daftar-menu__latar {
+        display: none;
+    }
+
+    .daftar-menu {
+        background:
+            radial-gradient(
+                ellipse at 50% 15%,
+                rgba(163, 34, 10, 0.35) 0%,
+                transparent 70%
+            ),
+            var(--warna-latar);
+    }
+
+    .butir-menu {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .butir-menu__foto,
+    .butir-menu:nth-child(even) .butir-menu__foto {
+        justify-self: center;
+        margin-right: 0;
+        width: min(62vw, 260px);
+    }
+
+    .butir-menu__teks {
+        border-left: 0;
+        margin-left: 0;
+        padding: 18px 0 0;
+    }
+
+    .butir-menu__teks::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .butir-menu__baris {
+        justify-content: center;
+    }
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    .butir-menu {
+        transition: none;
+    }
+
+    .js-aktif .butir-menu {
+        opacity: 1;
+        translate: none;
+    }
+}
